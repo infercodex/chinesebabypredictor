@@ -14,3 +14,6 @@ npm-debug.log*
 # jetbrains setting folder
 .idea/
 .vscode/
+
+.vercel
+.env*

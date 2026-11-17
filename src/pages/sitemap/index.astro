@@ -55,7 +55,7 @@ const locales = ['hi', 'es', 'ru', 'fr', 'de', 'it', 'pt', 'bn', 'ja', 'ko', 'ms
           <h2 class="font-display text-xl font-bold text-plum-900">Tools & pages</h2>
           <ul class="mt-3 space-y-2 text-sm">
             {tools.map((item) => (
-              <li><a class="focusable text-plum-700 hover:text-girl-600" href={`/${item.path}`}>{item.label}</a></li>
+              <li><a class="focusable text-plum-700 hover:text-girl-600" href={item.path === '' ? '/' : `/${item.path.replace(/^\//, '')}`}>{item.label}</a></li>
             ))}
           </ul>
         </section>

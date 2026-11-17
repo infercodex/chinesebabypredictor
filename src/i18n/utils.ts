@@ -54,17 +54,13 @@ export const LOCALE_NAMES: Record<Locale, { native: string; english: string; fla
   sv: { native: 'Svenska', english: 'Swedish', flag: '🇸🇪' },
 };
 
-/**
- * Locale-aware tool slugs with fully localized page variants for every locale.
- * These are the ONLY route segments the language switcher preserves when
- * switching locale; anything else (legal, EN-only spokes, blog posts, TTC)
- * gracefully falls back to the localized home so no dead clicks are possible.
- */
+export const SITE_URL = 'https://chinesebabypredictor.com';
+
 /**
  * Locale-aware tool slugs with fully localized page variants for every locale.
  * Includes the Wave-1 specialized spokes and the Wave-2 cusp checker.
  * These are the ONLY route segments the language switcher preserves when
- * switching locale; anything else (legal pages, blog posts)
+ * switching locale; anything else (legal pages, blog posts, unlocalized Wave-3 tools)
  * gracefully falls back to the localized home so no dead clicks are possible.
  */
 export const LOCALIZED_TOOL_SLUGS = [
@@ -73,8 +69,6 @@ export const LOCALIZED_TOOL_SLUGS = [
   'gender-planner',
   'lunar-age-calculator',
   'mayan-gender-predictor',
-  'mayan-gender-predictor-calculator',
-  'blood-renewal-gender-predictor',
   'due-date-calculator',
   'gender-quiz',
   'cusp-conception-date-checker',
@@ -96,57 +90,114 @@ export const ALL_TOOL_SLUGS: Array<(typeof LOCALIZED_TOOL_SLUGS)[number]> = [
  *   localizedPath('chinese-gender-chart/', 'en') → '/chinese-gender-chart/'
  */
 export function localizedPath(path: string, locale: Locale): string {
-  const clean = path.startsWith('/') ? path.slice(1) : path;
+  let clean = path.startsWith('/') ? path.slice(1) : path;
+  if (clean && !clean.endsWith('/') && !clean.includes('.') && !clean.includes('?')) {
+    clean = `${clean}/`;
+  }
   if (locale === DEFAULT_LOCALE) return clean === '' ? '/' : `/${clean}`;
   return clean === '' ? `/${locale}/` : `/${locale}/${clean}`;
 }
 
 /**
- * Footer/legal information routes and English cluster pages exist only in EN.
+ * Footer/legal information routes, English cluster pages, and unlocalized tools exist only in EN.
  * A localized href to one of these would 404, so they always resolve to the EN canonical URL.
- * Every TOOL page now exists in every locale (Wave-2 and Wave-3 locale-parity pass).
  * Blog listings and posts localize ONLY for locales with a translated blog
  * (src/content/blog/<lang>/); every other locale keeps EN blog links so no
  * internal href ever points at a page that is not rendered.
  */
 const EN_ONLY_PATH =
-  /^(about-us|contact-us|sitemap|privacy|terms|lunar-age-\d+)\//;
+  /^(about-us|contact-us|sitemap|privacy|terms|lunar-age-\d+|blood-renewal-gender-predictor|mayan-gender-predictor-calculator)(\/|$)/;
+
+/** Blog posts that only exist in English (not translated into non-English locales). */
+export const EN_ONLY_BLOG_SLUGS = [
+  'chinese-gender-predictor-twins',
+  'why-chinese-gender-calculators-disagree',
+];
 
 /** Locales whose blog is fully translated (16 posts under src/content/blog/<lang>/). */
 export const BLOG_FULL_LOCALES: Locale[] = ['es', 'fr', 'nl', 'ru', 'hi', 'it', 'pt', 'pl', 'ar', 'tr', 'id'];
 
 export function safeLocalizedPath(path: string, locale: Locale): string {
   const clean = path.startsWith('/') ? path.slice(1) : path;
-  if (EN_ONLY_PATH.test(clean)) return localizedPath(clean, 'en');
-  if (/^blog(\/|$)/.test(clean) && locale !== DEFAULT_LOCALE && !BLOG_FULL_LOCALES.includes(locale)) {
-    return localizedPath(clean, 'en');
+  if (EN_ONLY_PATH.test(clean)) return localizedPath(clean, DEFAULT_LOCALE);
+  if (/^blog(\/|$)/.test(clean)) {
+    if (locale !== DEFAULT_LOCALE && !BLOG_FULL_LOCALES.includes(locale)) {
+      return localizedPath(clean, DEFAULT_LOCALE);
+    }
+    if (EN_ONLY_BLOG_SLUGS.some((s) => clean === `blog/${s}` || clean === `blog/${s}/`)) {
+      return localizedPath(clean, DEFAULT_LOCALE);
+    }
+    if (clean.startsWith('blog/chinese-gender-predictor-india-pcpndt') && locale !== 'hi' && locale !== 'en') {
+      return localizedPath(clean, DEFAULT_LOCALE);
+    }
   }
   return localizedPath(clean, locale);
 }
 
 /**
  * List of canonical alternates for hreflang/sitemap use.
- * Blog posts exist for en + BLOG_FULL_LOCALES only; the blog listing and all
- * other pages exist for every locale.
- * An `x-default` alternate (the canonical EN URL) is always appended — Google
- * expects it for any hreflang set of a multilingual page.
+ * Returns fully qualified absolute URLs (https://chinesebabypredictor.com/...)
+ * with trailing slashes, matching canonical tags 1:1.
+ * An `x-default` alternate (the canonical EN URL) is always appended.
  */
-export function alternatePaths(path: string): Array<{ hreflang: string; href: string }> {
+export function alternatePaths(path: string, base: string = SITE_URL): Array<{ hreflang: string; href: string }> {
   const clean = path.startsWith('/') ? path.slice(1) : path;
+  const toAbs = (p: string) => {
+    const u = new URL(p, base).href;
+    return u.endsWith('/') ? u : `${u}/`;
+  };
+
   if (EN_ONLY_PATH.test(clean)) {
+    const enUrl = toAbs(localizedPath(clean, DEFAULT_LOCALE));
     return [
-      { hreflang: 'en', href: localizedPath(clean, DEFAULT_LOCALE) },
-      { hreflang: 'x-default', href: localizedPath(clean, DEFAULT_LOCALE) },
+      { hreflang: 'en', href: enUrl },
+      { hreflang: 'x-default', href: enUrl },
     ];
   }
-  const locales: Locale[] = /^blog\/.+/.test(clean)
-    ? [DEFAULT_LOCALE, ...BLOG_FULL_LOCALES]
-    : [...SUPPORTED_LOCALES];
+
+  if (/^blog\/.+/.test(clean)) {
+    if (/^blog\/\d+(\/|$)/.test(clean) || EN_ONLY_BLOG_SLUGS.some((s) => clean === `blog/${s}` || clean === `blog/${s}/`)) {
+      const enUrl = toAbs(localizedPath(clean, DEFAULT_LOCALE));
+      return [
+        { hreflang: 'en', href: enUrl },
+        { hreflang: 'x-default', href: enUrl },
+      ];
+    }
+    if (clean.startsWith('blog/chinese-gender-predictor-india-pcpndt')) {
+      const enUrl = toAbs(localizedPath(clean, DEFAULT_LOCALE));
+      const hiUrl = toAbs(localizedPath(clean, 'hi'));
+      return [
+        { hreflang: 'en', href: enUrl },
+        { hreflang: 'hi', href: hiUrl },
+        { hreflang: 'x-default', href: enUrl },
+      ];
+    }
+    const locales: Locale[] = [DEFAULT_LOCALE, ...BLOG_FULL_LOCALES];
+    return [
+      ...locales.map((loc) => ({
+        hreflang: loc,
+        href: toAbs(localizedPath(clean, loc)),
+      })),
+      { hreflang: 'x-default', href: toAbs(localizedPath(clean, DEFAULT_LOCALE)) },
+    ];
+  }
+
+  if (clean === 'blog' || clean === 'blog/') {
+    const locales: Locale[] = [DEFAULT_LOCALE, ...BLOG_FULL_LOCALES];
+    return [
+      ...locales.map((loc) => ({
+        hreflang: loc,
+        href: toAbs(localizedPath(clean, loc)),
+      })),
+      { hreflang: 'x-default', href: toAbs(localizedPath(clean, DEFAULT_LOCALE)) },
+    ];
+  }
+
   return [
-    ...locales.map((loc) => ({
+    ...SUPPORTED_LOCALES.map((loc) => ({
       hreflang: loc,
-      href: localizedPath(path, loc),
+      href: toAbs(localizedPath(clean, loc)),
     })),
-    { hreflang: 'x-default', href: localizedPath(path, DEFAULT_LOCALE) },
+    { hreflang: 'x-default', href: toAbs(localizedPath(clean, DEFAULT_LOCALE)) },
   ];
 }

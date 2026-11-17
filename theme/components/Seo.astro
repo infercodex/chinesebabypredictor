@@ -19,24 +19,37 @@ export interface Props {
   schema?: Record<string, unknown> | Record<string, unknown>[];
   /** Page locale passed explicitly (we use custom i18n routing, not Astro's). */
   locale?: Locale;
+  noindex?: boolean;
 }
 
-const { title, description, enPath = '', type = 'website', image, publishedTime, modifiedTime, schema } = Astro.props;
+const { title, description, enPath = '', type = 'website', image, publishedTime, modifiedTime, schema, noindex = false } = Astro.props;
 const site = Astro.site ?? new URL('https://chinesebabypredictor.com');
 const SITE = site.origin;
 
 // The page's own locale: explicit prop (custom routing) → Astro → English.
 const pageLocale: Locale = Astro.props.locale ?? (Astro.currentLocale && Astro.currentLocale !== 'en' ? (Astro.currentLocale as Locale) : 'en');
-const isDefault = pageLocale === DEFAULT_LOCALE;
-const canonicalPath = isDefault ? enPath : `${pageLocale}/${enPath}`;
-const canonical = new URL(canonicalPath, SITE).href;
+const cleanEnPath = enPath.startsWith('/') ? enPath.slice(1) : enPath;
+const relCanonical = localizedPath(cleanEnPath, pageLocale);
+const canonical = new URL(relCanonical, SITE).href;
 const ogImage = image ?? new URL('/og-default.png', SITE).href;
 
 // hreflang list: explicit alternates when provided; otherwise full bidirectional
 // alternates generated via alternatePaths(enPath) (with EN_ONLY_PATH & blog awareness).
-const hreflangs = Astro.props.alternates && Astro.props.alternates.length > 0
+const rawHreflangs = Astro.props.alternates && Astro.props.alternates.length > 0
   ? Astro.props.alternates
-  : alternatePaths(enPath);
+  : alternatePaths(cleanEnPath, SITE);
+
+const hreflangs = rawHreflangs.map((h) => {
+  const url = h.href.startsWith('http') ? new URL(h.href) : new URL(h.href, SITE);
+  let href = url.href;
+  if (!href.endsWith('/') && !url.pathname.includes('.')) {
+    href = `${href}/`;
+  }
+  return {
+    hreflang: h.hreflang,
+    href,
+  };
+});
 
 const jsonLd = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
 ---
@@ -44,7 +57,7 @@ const jsonLd = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
 <title>{title}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+<meta name="robots" content={noindex ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"} />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="generator" content={Astro.generator} />
 

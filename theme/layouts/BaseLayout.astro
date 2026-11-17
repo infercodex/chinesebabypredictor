@@ -25,6 +25,8 @@ export interface Props {
   schema?: Record<string, unknown> | Record<string, unknown>[];
   /** Sitewide GEO entity web: automatic breadcrumb trail + BreadcrumbList JSON-LD. */
   crumbs?: Crumb[];
+  locale?: Locale;
+  noindex?: boolean;
 }
 
 const props = Astro.props;
@@ -49,6 +51,7 @@ const t: Dictionary = getDictionary(locale);
       publishedTime={props.publishedTime}
       schema={props.schema}
       locale={locale}
+      noindex={props.noindex}
     />
   </head>
   <body class="relative min-h-screen">

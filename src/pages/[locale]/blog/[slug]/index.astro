@@ -16,7 +16,14 @@ export async function getStaticPaths() {
   const posts = await getCollection('blog');
   return SUPPORTED_LOCALES.filter((l) => l !== 'en').flatMap((locale: string) =>
     posts
-      .filter((post) => post.id.startsWith(`${locale}/`))
+      .filter((post) => {
+        if (!post.id.startsWith(`${locale}/`)) return false;
+        const postSlug = post.id.split('/').pop()!;
+        if (postSlug === 'chinese-gender-predictor-india-pcpndt' && locale !== 'hi') {
+          return false;
+        }
+        return true;
+      })
       .map((post) => ({
         params: { locale, slug: post.id.split('/').pop()! },
         props: { post },
@@ -32,7 +39,7 @@ const { Content } = await render(post);
 
 // Related posts in the same language (same-category first), like the EN page.
 const related = (await getCollection('blog'))
-  .filter((p) => p.id.startsWith(`${locale}/`) && p.id !== post.id)
+  .filter((p) => p.id.startsWith(`${locale}/`) && p.id !== post.id && (locale === 'hi' || !p.id.endsWith('/chinese-gender-predictor-india-pcpndt')))
   .sort((a, b) => (a.data.category === post.data.category ? -1 : b.data.category === post.data.category ? 1 : 0))
   .slice(0, 3);
 
@@ -49,7 +56,7 @@ const dateTags: Record<string, string> = {
   enPath={`blog/${slug}/`}
   alternates={alternatePaths(`blog/${slug}/`)}
   locale={locale}
-  crumbs={[{ label: t.nav.blog, href: 'blog/' }, { label: post.data.title }]}
+  crumbs={[{ label: t.nav.blog, href: '/blog/' }, { label: post.data.title }]}
   type="article"
   publishedTime={new Date(post.data.publishDate).toISOString()}
   schema={articleSchema({

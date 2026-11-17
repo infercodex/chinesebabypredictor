@@ -43,8 +43,7 @@ User-agent: Omgilibot
 User-agent: FacebookBot
 Allow: /
 
-# Sitemap Declaration (flat full sitemap is canonical; index kept for compat)
-Sitemap: ${SITE}/sitemap.xml
+# Sitemap Declaration
 Sitemap: ${SITE}/sitemap-index.xml
 `;
 

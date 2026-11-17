@@ -25,7 +25,7 @@ import CuspCheckerBody from '@components/astro/pages/CuspCheckerBody.astro';
 import MayanDualBody from '@components/astro/pages/MayanDualBody.astro';
 import BloodRenewalBody from '@components/astro/pages/BloodRenewalBody.astro';
 import { getDictionary } from '@i18n/translations';
-import { SUPPORTED_LOCALES, alternatePaths, type Locale } from '@i18n/utils';
+import { SUPPORTED_LOCALES, BLOG_FULL_LOCALES, alternatePaths, type Locale } from '@i18n/utils';
 import { webAppSchema, faqPageSchema, orgSchema } from '@utils/schema';
 import { HOME_FAQ, CHART_FAQ, TTC_FAQ } from '@content/data/editorial';
 import { IVF_STRINGS, IVF_FAQ, BACKTEST_STRINGS, BACKTEST_FAQ, CALENDAR_STRINGS, CAL2027_FAQ, CAL2028_FAQ, TTC_STRINGS, CUSP_STRINGS, CUSP_FAQ, MAYAN_DUAL_STRINGS, MAYAN_DUAL_FAQ, BLOOD_RENEWAL_STRINGS, BLOOD_RENEWAL_FAQ } from '@i18n/tools';
@@ -40,21 +40,24 @@ export function getStaticPaths() {
     'mayan-gender-predictor',
     'due-date-calculator',
     'gender-quiz',
-    /* Wave-1 + Wave-2 + Wave-3 specialized spokes — full locale parity routes. */
+    /* Wave-1 + Wave-2 specialized spokes — full locale parity routes. */
     'cusp-conception-date-checker',
     'chinese-gender-planner-ttc',
     'ivf-chinese-gender-predictor',
     'test-past-pregnancies-calculator',
     'chinese-gender-calendar-2027',
     'chinese-gender-calendar-2028',
-    'mayan-gender-predictor-calculator',
-    'blood-renewal-gender-predictor',
-    'blog',
   ];
-  return SUPPORTED_LOCALES.filter((l) => l !== 'en').flatMap((locale: string) => [
-    { params: { locale }, props: { slug: undefined } },
-    ...LOCALE_TOOLS.map((slug) => ({ params: { locale, slug }, props: { slug } })),
-  ]);
+  return SUPPORTED_LOCALES.filter((l) => l !== 'en').flatMap((locale: string) => {
+    const tools = [...LOCALE_TOOLS];
+    if (BLOG_FULL_LOCALES.includes(locale as Locale)) {
+      tools.push('blog');
+    }
+    return [
+      { params: { locale }, props: { slug: undefined } },
+      ...tools.map((slug) => ({ params: { locale, slug }, props: { slug } })),
+    ];
+  });
 }
 
 const { locale: rawLocale, slug } = Astro.params;

@@ -64,7 +64,28 @@ export default defineConfig({
     // stylesheet request, first-paint stable, no FOUC / CLS.
     inlineStylesheets: 'always',
   },
-  integrations: [react(), mdx(), sitemap(), sitemapRoot()],
+  integrations: [
+    react(),
+    mdx(),
+    sitemap({
+      filter: (page) => {
+        // Exclude localized utility pages (only root exist)
+        if (/\/[a-z]{2,3}(-[a-z]{2})?\/(about-us|contact-us|privacy|terms|sitemap)\/?$/.test(page)) return false;
+        // Exclude localized unlocalized tools (only root exist until translated)
+        if (/\/[a-z]{2,3}(-[a-z]{2})?\/(blood-renewal-gender-predictor|mayan-gender-predictor-calculator)\/?$/.test(page)) return false;
+        // Exclude localized pagination
+        if (/\/[a-z]{2,3}(-[a-z]{2})?\/blog\/\d+\/?$/.test(page)) return false;
+        // Exclude unlocalized blog listings
+        if (/\/(de|bn|ja|ko|ms|bg|sv)\/blog\/?$/.test(page)) return false;
+        // Exclude English-only blog posts from non-English locales
+        if (/\/[a-z]{2,3}(-[a-z]{2})?\/blog\/(chinese-gender-predictor-twins|why-chinese-gender-calculators-disagree)\/?$/.test(page)) return false;
+        // Exclude India-specific post from non-English, non-Hindi locales
+        if (/\/[a-z]{2,3}(-[a-z]{2})?\/blog\/chinese-gender-predictor-india-pcpndt\/?$/.test(page) && !page.includes('/hi/')) return false;
+        return true;
+      },
+    }),
+    sitemapRoot(),
+  ],
   vite: {
     plugins: [tailwindcss()],
     build: {

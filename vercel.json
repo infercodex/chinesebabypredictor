@@ -1,0 +1,54 @@
+{
+  "redirects": [
+    {
+      "source": "/blog/:locale/blog/:slug/",
+      "destination": "/:locale/blog/:slug/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:locale/blog/:slug",
+      "destination": "/:locale/blog/:slug/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:slug/blog/",
+      "destination": "/blog/:slug/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:slug/blog",
+      "destination": "/blog/:slug/",
+      "permanent": true
+    },
+    {
+      "source": "/:locale(hi|es|ru|fr|nl|de|it|pt|bn|ja|ko|ms|pl|id|ar|bg|tr|sv)/(about-us|contact-us|privacy|terms|sitemap)/",
+      "destination": "/$2/",
+      "permanent": true
+    },
+    {
+      "source": "/:locale(hi|es|ru|fr|nl|de|it|pt|bn|ja|ko|ms|pl|id|ar|bg|tr|sv)/(about-us|contact-us|privacy|terms|sitemap)",
+      "destination": "/$2/",
+      "permanent": true
+    },
+    {
+      "source": "/:locale(hi|es|ru|fr|nl|de|it|pt|bn|ja|ko|ms|pl|id|ar|bg|tr|sv)/blog/2/",
+      "destination": "/:locale/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/:locale(hi|es|ru|fr|nl|de|it|pt|bn|ja|ko|ms|pl|id|ar|bg|tr|sv)/blog/2",
+      "destination": "/:locale/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/:locale(hi|es|ru|fr|nl|de|it|pt|bn|ja|ko|ms|pl|id|ar|bg|tr|sv)/(blood-renewal-gender-predictor|mayan-gender-predictor-calculator)/",
+      "destination": "/$2/",
+      "permanent": true
+    },
+    {
+      "source": "/:locale(hi|es|ru|fr|nl|de|it|pt|bn|ja|ko|ms|pl|id|ar|bg|tr|sv)/(blood-renewal-gender-predictor|mayan-gender-predictor-calculator)",
+      "destination": "/$2/",
+      "permanent": true
+    }
+  ]
+}
