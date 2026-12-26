@@ -44,7 +44,7 @@ User-agent: FacebookBot
 Allow: /
 
 # Sitemap Declaration
-Sitemap: ${SITE}/sitemap-index.xml
+Sitemap: ${SITE}/sitemap.xml
 `;
 
 export const GET: APIRoute = () =>

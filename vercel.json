@@ -1,54 +1,199 @@
 {
   "redirects": [
     {
+      "source": "/blog/chinese-gender-chart-accuracy-myths/",
+      "destination": "/blog/how-accurate-is-the-chinese-gender-chart/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/chinese-gender-chart-accuracy-myths",
+      "destination": "/blog/how-accurate-is-the-chinese-gender-chart/",
+      "statusCode": 301
+    },
+    {
+      "source": "/:locale(es|fr|nl|ru|hi|it|pt|pl|ar|tr|id)/blog/chinese-gender-chart-accuracy-myths/",
+      "destination": "/:locale/blog/how-accurate-is-the-chinese-gender-chart/",
+      "statusCode": 301
+    },
+    {
+      "source": "/:locale(es|fr|nl|ru|hi|it|pt|pl|ar|tr|id)/blog/chinese-gender-chart-accuracy-myths",
+      "destination": "/:locale/blog/how-accurate-is-the-chinese-gender-chart/",
+      "statusCode": 301
+    },
+    {
+      "source": "/:locale(de|bn|ja|ko|ms|bg|sv)/blog/chinese-gender-chart-accuracy-myths/",
+      "destination": "/blog/how-accurate-is-the-chinese-gender-chart/",
+      "statusCode": 301
+    },
+    {
+      "source": "/:locale(de|bn|ja|ko|ms|bg|sv)/blog/chinese-gender-chart-accuracy-myths",
+      "destination": "/blog/how-accurate-is-the-chinese-gender-chart/",
+      "statusCode": 301
+    },
+    {
+      "source": "/:locale(es|fr|nl|ru|hi|it|pt|pl|ar|tr|id)/blog/:slug(chinese-gender-predictor-twins|why-chinese-gender-calculators-disagree)/",
+      "destination": "/blog/:slug/",
+      "statusCode": 301
+    },
+    {
+      "source": "/:locale(es|fr|nl|ru|hi|it|pt|pl|ar|tr|id)/blog/:slug(chinese-gender-predictor-twins|why-chinese-gender-calculators-disagree)",
+      "destination": "/blog/:slug/",
+      "statusCode": 301
+    },
+    {
+      "source": "/:locale(es|fr|nl|ru|it|pt|pl|ar|tr|id)/blog/chinese-gender-predictor-india-pcpndt/",
+      "destination": "/blog/chinese-gender-predictor-india-pcpndt/",
+      "statusCode": 301
+    },
+    {
+      "source": "/:locale(es|fr|nl|ru|it|pt|pl|ar|tr|id)/blog/chinese-gender-predictor-india-pcpndt",
+      "destination": "/blog/chinese-gender-predictor-india-pcpndt/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/:locale(de|bn|ja|ko|ms|bg|sv)/:slug/",
+      "destination": "/blog/:slug/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/:locale(de|bn|ja|ko|ms|bg|sv)/:slug",
+      "destination": "/blog/:slug/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/:locale(es|fr|nl|ru|hi|it|pt|pl|ar|tr|id)/:slug(chinese-gender-predictor-twins|why-chinese-gender-calculators-disagree)/",
+      "destination": "/blog/:slug/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/:locale(es|fr|nl|ru|hi|it|pt|pl|ar|tr|id)/:slug(chinese-gender-predictor-twins|why-chinese-gender-calculators-disagree)",
+      "destination": "/blog/:slug/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/:locale(es|fr|nl|ru|it|pt|pl|ar|tr|id)/chinese-gender-predictor-india-pcpndt/",
+      "destination": "/blog/chinese-gender-predictor-india-pcpndt/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/:locale(es|fr|nl|ru|it|pt|pl|ar|tr|id)/chinese-gender-predictor-india-pcpndt",
+      "destination": "/blog/chinese-gender-predictor-india-pcpndt/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/:locale(es|fr|nl|ru|hi|it|pt|pl|ar|tr|id)/:slug/",
+      "destination": "/:locale/blog/:slug/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/:locale(es|fr|nl|ru|hi|it|pt|pl|ar|tr|id)/:slug",
+      "destination": "/:locale/blog/:slug/",
+      "statusCode": 301
+    },
+    {
+      "source": "/:locale(de|bn|ja|ko|ms|bg|sv)/blog/",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/:locale(de|bn|ja|ko|ms|bg|sv)/blog",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/:locale(de|bn|ja|ko|ms|bg|sv)/blog/:slug/",
+      "destination": "/blog/:slug/",
+      "statusCode": 301
+    },
+    {
+      "source": "/:locale(de|bn|ja|ko|ms|bg|sv)/blog/:slug",
+      "destination": "/blog/:slug/",
+      "statusCode": 301
+    },
+    {
+      "source": "/:locale(es|fr|nl|ru|hi|it|pt|pl|ar|tr|id)/blog/2/",
+      "destination": "/:locale/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/:locale(es|fr|nl|ru|hi|it|pt|pl|ar|tr|id)/blog/2",
+      "destination": "/:locale/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/:page([3-9]|[0-9]{2,})/",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/:page([3-9]|[0-9]{2,})",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/:locale(hi|es|ru|fr|nl|de|it|pt|bn|ja|ko|ms|pl|id|ar|bg|tr|sv)/lunar-age-(\\d+)/",
+      "destination": "/lunar-age-$2/",
+      "statusCode": 301
+    },
+    {
+      "source": "/:locale(hi|es|ru|fr|nl|de|it|pt|bn|ja|ko|ms|pl|id|ar|bg|tr|sv)/lunar-age-(\\d+)",
+      "destination": "/lunar-age-$2/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/:path*",
+      "destination": "/:path*",
+      "statusCode": 301
+    },
+    {
       "source": "/blog/:locale/blog/:slug/",
       "destination": "/:locale/blog/:slug/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/blog/:locale/blog/:slug",
       "destination": "/:locale/blog/:slug/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/blog/:slug/blog/",
       "destination": "/blog/:slug/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/blog/:slug/blog",
       "destination": "/blog/:slug/",
-      "permanent": true
+      "statusCode": 301
     },
     {
-      "source": "/:locale(hi|es|ru|fr|nl|de|it|pt|bn|ja|ko|ms|pl|id|ar|bg|tr|sv)/(about-us|contact-us|privacy|terms|sitemap)/",
+      "source": "/:locale(hi|es|ru|fr|nl|de|it|pt|bn|ja|ko|ms|pl|id|ar|bg|tr|sv)/:page(about-us|contact-us|privacy|terms|sitemap)/",
       "destination": "/$2/",
-      "permanent": true
+      "statusCode": 301
     },
     {
-      "source": "/:locale(hi|es|ru|fr|nl|de|it|pt|bn|ja|ko|ms|pl|id|ar|bg|tr|sv)/(about-us|contact-us|privacy|terms|sitemap)",
+      "source": "/:locale(hi|es|ru|fr|nl|de|it|pt|bn|ja|ko|ms|pl|id|ar|bg|tr|sv)/:page(about-us|contact-us|privacy|terms|sitemap)",
       "destination": "/$2/",
-      "permanent": true
+      "statusCode": 301
     },
     {
-      "source": "/:locale(hi|es|ru|fr|nl|de|it|pt|bn|ja|ko|ms|pl|id|ar|bg|tr|sv)/blog/2/",
-      "destination": "/:locale/blog/",
-      "permanent": true
-    },
-    {
-      "source": "/:locale(hi|es|ru|fr|nl|de|it|pt|bn|ja|ko|ms|pl|id|ar|bg|tr|sv)/blog/2",
-      "destination": "/:locale/blog/",
-      "permanent": true
-    },
-    {
-      "source": "/:locale(hi|es|ru|fr|nl|de|it|pt|bn|ja|ko|ms|pl|id|ar|bg|tr|sv)/(blood-renewal-gender-predictor|mayan-gender-predictor-calculator)/",
+      "source": "/:locale(hi|es|ru|fr|nl|de|it|pt|bn|ja|ko|ms|pl|id|ar|bg|tr|sv)/:tool(blood-renewal-gender-predictor|mayan-gender-predictor-calculator)/",
       "destination": "/$2/",
-      "permanent": true
+      "statusCode": 301
     },
     {
-      "source": "/:locale(hi|es|ru|fr|nl|de|it|pt|bn|ja|ko|ms|pl|id|ar|bg|tr|sv)/(blood-renewal-gender-predictor|mayan-gender-predictor-calculator)",
+      "source": "/:locale(hi|es|ru|fr|nl|de|it|pt|bn|ja|ko|ms|pl|id|ar|bg|tr|sv)/:tool(blood-renewal-gender-predictor|mayan-gender-predictor-calculator)",
       "destination": "/$2/",
-      "permanent": true
+      "statusCode": 301
     }
   ]
 }

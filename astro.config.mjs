@@ -79,6 +79,9 @@ export default defineConfig({
         if (/\/(de|bn|ja|ko|ms|bg|sv)\/blog\/?$/.test(page)) return false;
         // Exclude English-only blog posts from non-English locales
         if (/\/[a-z]{2,3}(-[a-z]{2})?\/blog\/(chinese-gender-predictor-twins|why-chinese-gender-calculators-disagree)\/?$/.test(page)) return false;
+        // Exclude wave-1 spokes that render English verbatim in tier-2 locales
+        // (no translated strip in src/i18n/tools.locales.ts) — duplicate-canonical bait
+        if (/\/(de|bn|ja|ko|ms|bg|sv)\/(ivf-chinese-gender-predictor|test-past-pregnancies-calculator|chinese-gender-calendar-2027|chinese-gender-calendar-2028|chinese-gender-planner-ttc)\/?$/.test(page)) return false;
         // Exclude India-specific post from non-English, non-Hindi locales
         if (/\/[a-z]{2,3}(-[a-z]{2})?\/blog\/chinese-gender-predictor-india-pcpndt\/?$/.test(page) && !page.includes('/hi/')) return false;
         return true;

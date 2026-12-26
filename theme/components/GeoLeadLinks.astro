@@ -10,7 +10,7 @@
  * the link target (home / the locale's own TTC page).
  * Sentences/anchors are localized via the `geo` dictionary ({a} placeholder).
  */
-import { SUPPORTED_LOCALES, localizedPath } from '@i18n/utils';
+import { SUPPORTED_LOCALES, localizedPath, safeLocalizedPath } from '@i18n/utils';
 import { getDictionary } from '@i18n/translations';
 
 interface Props { class?: string; }
@@ -30,7 +30,7 @@ const isHome = path === '/' || path === '' || path === '/index.html' || /^\/[a-z
 const isTtc = /chinese-gender-planner-ttc/.test(path);
 
 const ttcAnchor = [g.ttcLink1, g.ttcLink2, g.ttcLink3][hash % 3];
-const ttcHref = localizedPath('chinese-gender-planner-ttc/', locale);
+const ttcHref = safeLocalizedPath('chinese-gender-planner-ttc/', locale);
 /* {a} placeholder → rendered <a>; word order stays native per locale. */
 const pillarSentence = pillarIsRendered(isHome) ? '' : g.leadPillar.replace(
   '{a}',

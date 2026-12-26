@@ -117,9 +117,34 @@ export const EN_ONLY_BLOG_SLUGS = [
 /** Locales whose blog is fully translated (16 posts under src/content/blog/<lang>/). */
 export const BLOG_FULL_LOCALES: Locale[] = ['es', 'fr', 'nl', 'ru', 'hi', 'it', 'pt', 'pl', 'ar', 'tr', 'id'];
 
+/** Locales without a translated blog / wave-1 tool strips (EN fallback content). */
+export const TIER2_LOCALES: Locale[] = ['de', 'bn', 'ja', 'ko', 'ms', 'bg', 'sv'];
+
+/**
+ * Wave-1 spokes whose strings exist only for BLOG_FULL_LOCALES
+ * (src/i18n/tools.locales.ts). In TIER2_LOCALES these routes render the
+ * English page verbatim, so they must not be advertised as localized
+ * equivalents (hreflang / sitemap / internal links) — Google folded them
+ * into the EN canonical ("Duplicate, Google chose different canonical").
+ * The cusp checker is excluded: it has a translated strip for every locale.
+ */
+export const UNTRANSLATED_TIER2_SLUGS = [
+  'ivf-chinese-gender-predictor',
+  'test-past-pregnancies-calculator',
+  'chinese-gender-calendar-2027',
+  'chinese-gender-calendar-2028',
+  'chinese-gender-planner-ttc',
+];
+
 export function safeLocalizedPath(path: string, locale: Locale): string {
   const clean = path.startsWith('/') ? path.slice(1) : path;
   if (EN_ONLY_PATH.test(clean)) return localizedPath(clean, DEFAULT_LOCALE);
+  if (
+    TIER2_LOCALES.includes(locale) &&
+    UNTRANSLATED_TIER2_SLUGS.some((s) => clean === s || clean === `${s}/`)
+  ) {
+    return localizedPath(clean, DEFAULT_LOCALE);
+  }
   if (/^blog(\/|$)/.test(clean)) {
     if (locale !== DEFAULT_LOCALE && !BLOG_FULL_LOCALES.includes(locale)) {
       return localizedPath(clean, DEFAULT_LOCALE);
@@ -193,8 +218,14 @@ export function alternatePaths(path: string, base: string = SITE_URL): Array<{ h
     ];
   }
 
+  const isUntranslatedTier2 = UNTRANSLATED_TIER2_SLUGS.some(
+    (s) => clean === s || clean === `${s}/`,
+  );
+  const locales = isUntranslatedTier2
+    ? SUPPORTED_LOCALES.filter((loc) => !TIER2_LOCALES.includes(loc))
+    : SUPPORTED_LOCALES;
   return [
-    ...SUPPORTED_LOCALES.map((loc) => ({
+    ...locales.map((loc) => ({
       hreflang: loc,
       href: toAbs(localizedPath(clean, loc)),
     })),
