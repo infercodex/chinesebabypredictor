@@ -77,7 +77,9 @@ export default defineConfig({
         if (/\/[a-z]{2,3}(-[a-z]{2})?\/blog\/\d+\/?$/.test(page)) return false;
         // Exclude unlocalized blog listings
         if (/\/(de|bn|ja|ko|ms|bg|sv)\/blog\/?$/.test(page)) return false;
-        // Exclude English-only blog posts from non-English locales
+        // Exclude deleted duplicate blog posts (folded into translated
+        // counterparts 28 Dec 2026; URLs 301 via vercel.json)
+        if (/\/blog\/(chinese-gender-predictor-twins|why-chinese-gender-calculators-disagree)\/?$/.test(page)) return false;
         if (/\/[a-z]{2,3}(-[a-z]{2})?\/blog\/(chinese-gender-predictor-twins|why-chinese-gender-calculators-disagree)\/?$/.test(page)) return false;
         // Exclude wave-1 spokes that render English verbatim in tier-2 locales
         // (no translated strip in src/i18n/tools.locales.ts) — duplicate-canonical bait

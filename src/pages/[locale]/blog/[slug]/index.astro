@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import BaseLayout from '@theme/layouts/BaseLayout.astro';
 import GeoLeadLinks from '@theme/components/GeoLeadLinks.astro';
 import RelatedTools from '@theme/components/RelatedTools.astro';
+import ShareButtons from '@theme/components/ShareButtons.astro';
 import { getDictionary } from '@i18n/translations';
 import { SUPPORTED_LOCALES, alternatePaths, type Locale } from '@i18n/utils';
 import { articleSchema } from '@utils/schema';
@@ -84,6 +85,7 @@ const dateTags: Record<string, string> = {
         <div class="prose-custom">
           <Content />
         </div>
+        <ShareButtons url={`https://chinesebabypredictor.com/${locale}/blog/${slug}/`} title={post.data.title} label={t.cta.shareLink} copyLabel={t.cta.copy} copiedLabel={t.cta.copied} />
       </div>
     </div>
 

@@ -109,9 +109,10 @@ const EN_ONLY_PATH =
   /^(about-us|contact-us|sitemap|privacy|terms|lunar-age-\d+|blood-renewal-gender-predictor|mayan-gender-predictor-calculator)(\/|$)/;
 
 /** Blog posts that only exist in English (not translated into non-English locales). */
-export const EN_ONLY_BLOG_SLUGS = [
-  'chinese-gender-predictor-twins',
-  'why-chinese-gender-calculators-disagree',
+export const EN_ONLY_BLOG_SLUGS: string[] = [
+  // Former EN-only duplicates (twins / calculators-disagree) were folded
+  // into their translated counterparts and deleted 28 Dec 2026; their
+  // URLs 301 via vercel.json.
 ];
 
 /** Locales whose blog is fully translated (16 posts under src/content/blog/<lang>/). */

@@ -4,6 +4,7 @@ import GenderPredictor from '@components/calculators/GenderPredictor.tsx';
 import InteractiveChart from '@components/calculators/InteractiveChart.tsx';
 import FaqAccordion from '@theme/components/FaqAccordion.astro';
 import RelatedTools from '@theme/components/RelatedTools.astro';
+import ShareButtons from '@theme/components/ShareButtons.astro';
 import { HOME_FAQ } from '@content/data/editorial';
 import { safeLocalizedPath, type Locale } from '@i18n/utils';
 import type { Dictionary } from '@i18n/translations';
@@ -325,6 +326,8 @@ const studyStats = [
     <span class="title-dash" aria-hidden="true"></span>
     <div class="mt-8"><FaqAccordion items={t.faqHome ?? HOME_FAQ} /></div>
   </section>
+
+  <div class="section-shell"><ShareButtons url={`https://chinesebabypredictor.com${safeLocalizedPath('', locale)}`} title={t.meta.homeTitle} label={t.cta.shareLink} copyLabel={t.cta.copy} copiedLabel={t.cta.copied} /></div>
 
   <RelatedTools t={t} locale={locale} />
 </div>

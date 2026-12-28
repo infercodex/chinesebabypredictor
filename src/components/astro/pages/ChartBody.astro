@@ -3,6 +3,8 @@
 import InteractiveChart from '@components/calculators/InteractiveChart.tsx';
 import FaqAccordion from '@theme/components/FaqAccordion.astro';
 import RelatedTools from '@theme/components/RelatedTools.astro';
+import ShareButtons from '@theme/components/ShareButtons.astro';
+import { safeLocalizedPath } from '@i18n/utils';
 import { CHART_FAQ } from '@content/data/editorial';
 import type { Dictionary } from '@i18n/translations';
 import type { Locale } from '@i18n/utils';
@@ -25,6 +27,7 @@ const chartStrings = {
 };
 
 const faqItems = t.faqChart ?? CHART_FAQ;
+const chartPath = safeLocalizedPath('chinese-gender-chart/', locale);
 import GeoLeadLinks from '@theme/components/GeoLeadLinks.astro';
 ---
 
@@ -35,6 +38,7 @@ import GeoLeadLinks from '@theme/components/GeoLeadLinks.astro';
     </h1>
     <p class="mt-4 max-w-2xl text-lg leading-relaxed text-plum-600">{fill(c.intro ?? '')}</p>
     <div class="mt-8"><InteractiveChart client:idle strings={chartStrings} /></div>
+    <ShareButtons url={`https://chinesebabypredictor.com${chartPath}`} title={t.meta.chartTitle} label={t.cta.shareLink} copyLabel={t.cta.copy} copiedLabel={t.cta.copied} />
   </section>
   <GeoLeadLinks />
 

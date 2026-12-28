@@ -1,0 +1,101 @@
+---
+/**
+ * Page-level share buttons — plain share-intent URLs, no third-party
+ * SDKs or trackers. WhatsApp first (mobile-first audience).
+ * Result-state sharing lives in GenderPredictor.tsx (Web Share API);
+ * this component shares the page itself.
+ */
+interface Props {
+  /** Absolute canonical URL of the page being shared. */
+  url: string;
+  /** Page title, used as share text where the network accepts it. */
+  title: string;
+  /** Localized "Share" label (t.cta.shareLink). */
+  label?: string;
+  /** Localized copy-link labels (t.cta.copy / t.cta.copied). */
+  copyLabel?: string;
+  copiedLabel?: string;
+}
+
+const {
+  url,
+  title,
+  label = 'Share',
+  copyLabel = 'Copy link',
+  copiedLabel = 'Copied!',
+} = Astro.props;
+
+const text = `${title} 🌙`;
+const enc = encodeURIComponent;
+const links = [
+  {
+    name: 'WhatsApp',
+    href: `https://wa.me/?text=${enc(`${text} ${url}`)}`,
+    bg: '#25d366',
+    icon: '💬',
+  },
+  {
+    name: 'Facebook',
+    href: `https://www.facebook.com/sharer/sharer.php?u=${enc(url)}`,
+    bg: '#1877f2',
+    icon: 'f',
+  },
+  {
+    name: 'Pinterest',
+    href: `https://pinterest.com/pin/create/button/?url=${enc(url)}&media=${enc('https://chinesebabypredictor.com/og-default.png')}&description=${enc(text)}`,
+    bg: '#e60023',
+    icon: '📌',
+  },
+  {
+    name: 'X',
+    href: `https://twitter.com/intent/tweet?text=${enc(text)}&url=${enc(url)}`,
+    bg: '#14171a',
+    icon: '𝕏',
+  },
+];
+---
+
+<div class="mt-8 flex flex-wrap items-center gap-2" aria-label={label}>
+  <span class="font-display text-sm font-bold text-plum-700">{label}:</span>
+  {links.map((l) => (
+    <a
+      href={l.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${label} — ${l.name}`}
+      class="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:shadow-lift"
+      style={`background-color:${l.bg}`}
+    >
+      <span aria-hidden="true">{l.icon}</span>{l.name}
+    </a>
+  ))}
+  <button
+    type="button"
+    data-share-copy={url}
+    data-copied-label={copiedLabel}
+    aria-label={copyLabel}
+    class="inline-flex items-center gap-1.5 rounded-full bg-plum-100 px-3.5 py-1.5 text-sm font-bold text-plum-800 transition hover:-translate-y-0.5 hover:shadow-lift"
+  >
+    <span aria-hidden="true">🔗</span><span data-share-copy-label>{copyLabel}</span>
+  </button>
+</div>
+
+<script>
+  // Copy-link buttons (event delegation, bound once per page).
+  if (!(window as any).__shareCopyBound) {
+    (window as any).__shareCopyBound = true;
+    document.addEventListener('click', async (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLElement>('[data-share-copy]');
+      if (!btn) return;
+      const labelEl = btn.querySelector('[data-share-copy-label]');
+      try {
+        await navigator.clipboard.writeText(btn.dataset.shareCopy ?? location.href);
+        if (labelEl) {
+          const original = labelEl.textContent;
+          labelEl.textContent = btn.dataset.copiedLabel ?? 'Copied!';
+          setTimeout(() => { labelEl.textContent = original; }, 2000);
+        }
+      } catch { /* clipboard unavailable — link buttons still work */ }
+    });
+  }
+</script>

@@ -3,6 +3,7 @@
 import GenderPredictor from '@components/calculators/GenderPredictor.tsx';
 import FaqAccordion from '@theme/components/FaqAccordion.astro';
 import RelatedTools from '@theme/components/RelatedTools.astro';
+import ShareButtons from '@theme/components/ShareButtons.astro';
 import { HOME_FAQ } from '@content/data/editorial';
 import type { Dictionary } from '@i18n/translations';
 import type { Locale } from '@i18n/utils';
@@ -44,6 +45,8 @@ import GeoLeadLinks from '@theme/components/GeoLeadLinks.astro';
     </div>
     <div class="lg:sticky lg:top-24 min-h-[480px]"><GenderPredictor client:idle strings={predictorStrings} locale={locale} /></div>
   </div>
+
+  <div class="section-shell"><ShareButtons url={`https://chinesebabypredictor.com${predictorPath}`} title={t.meta.predictorTitle} label={t.cta.shareLink} copyLabel={t.cta.copy} copiedLabel={t.cta.copied} /></div>
 
   <section class="section-shell mt-16" aria-labelledby="pred-how">
     <h2 id="pred-how" class="section-title">{p.predHowTitle}</h2>

@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import BaseLayout from '@theme/layouts/BaseLayout.astro';
 import GeoLeadLinks from '@theme/components/GeoLeadLinks.astro';
 import RelatedTools from '@theme/components/RelatedTools.astro';
+import ShareButtons from '@theme/components/ShareButtons.astro';
 import { getDictionary } from '@i18n/translations';
 import { alternatePaths } from '@i18n/utils';
 import { articleSchema, faqPageSchema } from '@utils/schema';
@@ -10,7 +11,7 @@ import { articleSchema, faqPageSchema } from '@utils/schema';
 /* Wave-2 authority spokes get visible FAQ sections + FAQPage JSON-LD
    (singular Q&A set, matches the on-page FAQ wording exactly). */
 const POST_FAQ: Record<string, Array<{ q: string; a: string }>> = {
-  'why-chinese-gender-calculators-disagree': [
+  'why-predictors-disagree': [
     {
       q: 'Why do Chinese gender calculators give different results for the same date?',
       a: "Because they disagree on the inputs, not the grid. The two biggest forks are the mother's age row (Gregorian approximation versus authentic 虚岁 with the Chinese New Year cutoff) and the month column (Gregorian month mapped directly instead of converted through a real lunisolar table). Leap months, due-date reconstruction, chart variants and time-zone boundaries add four more documented forks.",
@@ -28,7 +29,7 @@ const POST_FAQ: Record<string, Array<{ q: string; a: string }>> = {
       a: 'It means the conversions were wrong — and that is worth knowing. But even with perfect conversions, the chart is folklore: prediction accuracy at a coin-flip level. Human sex is decided by which sperm fertilizes the egg (X or Y chromosome), and obstetric bodies such as ACOG treat fetal sex determination as biology, not calendar math.',
     },
   ],
-  'chinese-gender-predictor-twins': [
+  'chinese-gender-chart-for-twins': [
     {
       q: 'Does the Chinese gender chart predict twins or triplets?',
       a: 'No. The chart was designed for singleton folklore: one conception date in, one sex out. It has no row or column for multiplicity, so it cannot register that a pregnancy carries two or three babies at all.',
@@ -107,6 +108,7 @@ const dateStr = post.data.publishDate.toISOString().slice(0, 10);
         <div class="prose-custom">
           <Content />
         </div>
+        <ShareButtons url={`https://chinesebabypredictor.com/blog/${post.id}/`} title={post.data.title} label={t.cta.shareLink} copyLabel={t.cta.copy} copiedLabel={t.cta.copied} />
       </div>
     </div>
 
