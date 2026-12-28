@@ -3,7 +3,7 @@ import BaseLayout from '@theme/layouts/BaseLayout.astro';
 import ChartBody from '@components/astro/pages/ChartBody.astro';
 import { getDictionary } from '@i18n/translations';
 import { alternatePaths } from '@i18n/utils';
-import { faqPageSchema } from '@utils/schema';
+import { faqPageSchema, webAppSchema } from '@utils/schema';
 import { CHART_FAQ } from '@content/data/editorial';
 
 const locale = 'en';
@@ -18,7 +18,7 @@ const description = t.meta.chartDesc;
   locale={locale}
   crumbs={[{ label: t.nav.chart }]},
   alternates={alternatePaths('chinese-gender-chart/')}
-  schema={[faqPageSchema(CHART_FAQ)]}
+  schema={[webAppSchema({ name: 'Chinese Gender Chart', path: 'chinese-gender-chart/', description }), faqPageSchema(CHART_FAQ)]}
 >
   <ChartBody t={t} locale={locale} />
 </BaseLayout>

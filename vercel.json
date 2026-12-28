@@ -199,6 +199,36 @@
       "source": "/:locale(hi|es|ru|fr|nl|de|it|pt|bn|ja|ko|ms|pl|id|ar|bg|tr|sv)/:tool(blood-renewal-gender-predictor|mayan-gender-predictor-calculator)",
       "destination": "/$2/",
       "statusCode": 301
+    },
+    {
+      "source": "/:locale(de|bn|ja|ko|ms|bg|sv)/:spoke(ivf-chinese-gender-predictor|test-past-pregnancies-calculator|chinese-gender-calendar-2027|chinese-gender-calendar-2028|chinese-gender-planner-ttc)/",
+      "destination": "/$2/",
+      "statusCode": 301
+    },
+    {
+      "source": "/:locale(de|bn|ja|ko|ms|bg|sv)/:spoke(ivf-chinese-gender-predictor|test-past-pregnancies-calculator|chinese-gender-calendar-2027|chinese-gender-calendar-2028|chinese-gender-planner-ttc)",
+      "destination": "/$2/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/chinese-gender-predictor-twins/",
+      "destination": "/blog/chinese-gender-chart-for-twins/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/chinese-gender-predictor-twins",
+      "destination": "/blog/chinese-gender-chart-for-twins/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/why-chinese-gender-calculators-disagree/",
+      "destination": "/blog/why-predictors-disagree/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/why-chinese-gender-calculators-disagree",
+      "destination": "/blog/why-predictors-disagree/",
+      "statusCode": 301
     }
   ]
 }

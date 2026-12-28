@@ -3,6 +3,7 @@ import BaseLayout from '@theme/layouts/BaseLayout.astro';
 import LunarAgeBody from '@components/astro/pages/LunarAgeBody.astro';
 import { getDictionary } from '@i18n/translations';
 import { alternatePaths } from '@i18n/utils';
+import { webAppSchema } from '@utils/schema';
 
 const locale = 'en';
 const t = getDictionary(locale);
@@ -15,6 +16,7 @@ const t = getDictionary(locale);
   locale={locale}
   crumbs={[{ label: t.nav.lunarAge }]},
   alternates={alternatePaths('lunar-age-calculator/')}
+  schema={[webAppSchema({ name: 'Chinese Lunar Age Calculator', path: 'lunar-age-calculator/', description: t.meta.lunarAgeDesc })]}
 >
   <LunarAgeBody t={t} locale={locale} />
 </BaseLayout>

@@ -26,6 +26,18 @@ const posts: PostCard[] = page.data.map((post: any) => ({
   author: post.data.author,
 }));
 
+const itemListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: t.meta.blogTitle,
+  itemListElement: posts.map((post: PostCard, i: number) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    url: `https://chinesebabypredictor.com/blog/${post.slug}/`,
+    name: post.title,
+  })),
+};
+
 // silence unused render import in this file
 void render;
 ---
@@ -36,6 +48,7 @@ void render;
   enPath={page.currentPage > 1 ? `blog/${page.currentPage}/` : 'blog/'}
   locale={locale}
   type="article"
+  schema={[itemListSchema]}
   crumbs={page.currentPage > 1 ? [{ label: 'Blog', href: '/blog/' }, { label: `Page ${page.currentPage}` }] : [{ label: 'Blog' }]}
 >
   <BlogListBody
